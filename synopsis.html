@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OLDBOY — Synopsis</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="appbar">
+    <div class="appbar-left">
+      <div class="brand">Cassette</div>
+      <div class="subline">Oldboy archive</div>
+    </div>
+    <div class="appbar-right">
+      <div class="appbar-title">OLDBOY</div>
+      <button class="nav-btn" data-link="./index.html">Title</button>
+      <button class="nav-btn" data-link="./selection.html">Select</button>
+      <button class="nav-btn" data-link="./still.html">Stills</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <h1 class="page-title">Synopsis</h1>
+
+    <section class="cassette cassette-enter">
+      <div class="cassette-inner">
+        <div style="background:rgba(255,253,247,.95); color:#0b0b0b; border-radius:4px; padding:1.5rem 1.3rem; max-width:54rem; margin:0 auto;">
+          <p style="font-family:'Pitch'; line-height:1.6; margin:0 0 1.4rem;">
+            Dae-Su is an obnoxious drunk bailed from the police station yet again by a friend. However, he's abducted
+            from the street and wakes up in a cell, where he remains for the next 15 years, drugged unconscious when human
+            contact is unavoidable, otherwise with only the television as company. And then, suddenly released, he is
+            invited to track down his jailor with a denouement that is simply stunning.
+          </p>
+          <div style="display:flex; gap:.7rem; flex-wrap:wrap;">
+            <button class="btn-primary" data-link="./selection.html">Back</button>
+            <!-- ✅ 수정 포인트: Next → index.html 로 연결 -->
+            <button class="btn-primary" data-link="./index.html">Next</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 공통 이동 스크립트 -->
+  <script>
+    document.querySelectorAll('[data-link]').forEach(el => {
+      el.addEventListener('click', () => {
+        const to = el.dataset.link;
+        if (!to) return;
+        document.body.animate(
+          [
+            { filter: 'brightness(1)', transform: 'scale(1)' },
+            { filter: 'brightness(0.8)', transform: 'scale(0.97)' }
+          ],
+          { duration: 200, easing: 'ease-out' }
+        );
+        setTimeout(() => (location.href = to), 180);
+      });
+    });
+  </script>
+</body>
+</html>

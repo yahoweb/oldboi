@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OLDBOY — Title</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="appbar">
+    <div class="appbar-left">
+      <div class="brand">Cassette</div>
+      <div class="subline">Oldboy archive</div>
+    </div>
+    <div class="appbar-right">
+      <!-- ✅ 여기서 시놉시스로 바로 -->
+      <button class="nav-btn" data-link="./synopsis.html">Synopsis</button>
+      <button class="nav-btn" data-link="./index.html">Select</button>
+      <button class="nav-btn" data-link="./music.html">Music</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <h1 class="page-title">Oldboy</h1>
+
+    <section class="cassette cassette-enter">
+      <div class="cassette-inner">
+        <p style="font-family:'Pitch'; max-width:40rem;">
+          Screenplay by <strong>Park Chan Wook</strong><br />
+          Story by <strong>Im Junhyung, Hwang Jo Yoon</strong>
+        </p>
+
+        <!-- ✅ 이 버튼이 지금 안 됐을 가능성이 큼 -->
+        <button class="nav-btn" data-link="./synopsis.html">
+          Start cassette
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.querySelectorAll('[data-link]').forEach(el => {
+      el.addEventListener('click', () => {
+        const to = el.dataset.link;
+        if (!to) return;
+        document.body.animate(
+          [
+            { filter: 'brightness(1)', transform: 'scale(1)' },
+            { filter: 'brightness(0)', transform: 'scale(.985)' }
+          ],
+          { duration: 200, easing: 'ease-out' }
+        );
+        setTimeout(() => location.href = to, 180);
+      });
+    });
+  </script>
+</body>
+</html>

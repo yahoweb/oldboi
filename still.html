@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OLDBOY — Stills</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .stills-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-top: 2rem;
+      width: min(1200px, 92%);
+      margin-inline: auto;
+    }
+    .still {
+      position: relative;
+      overflow: hidden;
+      border-radius: 6px;
+      background: #111;
+      box-shadow: 0 4px 12px rgba(0,0,0,.5);
+      cursor: pointer;
+    }
+    .still img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(.85) contrast(1.05);
+      transition: transform .6s ease, filter .3s ease;
+    }
+    .still:hover img {
+      transform: scale(1.05);
+      filter: brightness(1) contrast(1.15);
+    }
+    .caption {
+      position: absolute;
+      bottom: 10px;
+      left: 12px;
+      right: 12px;
+      color: #fff;
+      font-family: 'Pitch', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: .05em;
+      opacity: 0.9;
+    }
+
+    /* === 모달 === */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.94);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .4s ease;
+      z-index: 1000;
+    }
+    .modal.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal img {
+      max-width: 92vw;
+      max-height: 90vh;
+      border-radius: 10px;
+      box-shadow: 0 0 80px rgba(0,0,0,.8);
+      transform: scale(0.8);
+      transition: transform .4s cubic-bezier(.22,.61,.36,1);
+      opacity: 0;
+    }
+
+    .modal.show img {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .modal-close {
+      position: fixed;
+      top: 28px;
+      right: 38px;
+      color: rgba(255,255,255,.85);
+      font-family: 'Pitch', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: .13em;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: opacity .3s;
+      z-index: 1001;
+    }
+    .modal-close:hover {
+      opacity: .55;
+    }
+
+    @media (max-width: 768px) {
+      .stills-gallery {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 10px;
+      }
+      .caption { font-size: .6rem; }
+      .modal img { max-width: 100vw; max-height: 82vh; }
+    }
+  </style>
+</head>
+<body>
+  <header class="appbar">
+    <div class="appbar-left">
+      <div class="brand">Cassette System</div>
+      <div class="subline">Oldboy archive</div>
+    </div>
+    <div class="appbar-right">
+      <button class="nav-btn" data-link="./index.html">Title</button>
+      <button class="nav-btn" data-link="./selection.html">Select</button>
+      <button class="nav-btn" data-link="./music.html">Music</button>
+      <button class="nav-btn" data-link="./still.html">Stills</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <h1 class="page-title">Stills</h1>
+    <section class="stills-gallery" aria-label="Oldboy still gallery"></section>
+  </main>
+
+  <!-- 확대 모달 -->
+  <div class="modal" id="stillModal">
+    <span class="modal-close" id="closeModal">CLOSE ✕</span>
+    <img id="modalImg" src="" alt="Still enlarged view">
+  </div>
+
+  <script>
+    const gallery = document.querySelector('.stills-gallery');
+    const modal = document.getElementById('stillModal');
+    const modalImg = document.getElementById('modalImg');
+    const closeBtn = document.getElementById('closeModal');
+
+    // 이미지 자동 생성
+    for (let i = 1; i <= 40; i++) {
+      const num = String(i).padStart(3, '0');
+      const fig = document.createElement('figure');
+      fig.className = 'still';
+      fig.innerHTML = `
+        <img src="./assets/photo/${num}.jpg" alt="Still ${num}">
+        <figcaption class="caption">Scene ${num}</figcaption>
+      `;
+      gallery.appendChild(fig);
+    }
+
+    // 클릭 이벤트로 확대
+    document.querySelectorAll('.still img').forEach(img => {
+      img.addEventListener('click', () => {
+        modalImg.src = img.src;
+        modal.classList.add('show');
+      });
+    });
+
+    // 닫기
+    closeBtn.addEventListener('click', () => modal.classList.remove('show'));
+    modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('show'); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') modal.classList.remove('show'); });
+
+    // 페이지 전환
+    document.querySelectorAll('[data-link]').forEach(el => {
+      el.addEventListener('click', () => {
+        const to = el.dataset.link;
+        if (!to) return;
+        document.body.animate(
+          [{ filter: 'brightness(1)', transform: 'scale(1)' },
+           { filter: 'brightness(0)', transform: 'scale(.985)' }],
+          { duration: 200, easing: 'ease-out' }
+        );
+        setTimeout(() => location.href = to, 180);
+      });
+    });
+  </script>
+</body>
+</html>

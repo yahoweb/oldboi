@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OLDBOY — Select</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- 공통 앱바 -->
+  <header class="appbar">
+    <div class="appbar-left">
+      <div class="brand">Cassette System</div>
+      <div class="subline">Oldboy archive</div>
+    </div>
+    <div class="appbar-right">
+      <!-- ✅ 여기서 'Title' = 네가 말한 원래 인덱스 = selection.html -->
+      <button class="nav-btn" data-link="./selection.html">Title</button>
+      <!-- ✅ 지금 이 페이지 -->
+      <button class="nav-btn" data-link="./index.html">Select</button>
+      <button class="nav-btn" data-link="./music.html">Music</button>
+      <button class="nav-btn" data-link="./still.html">Stills</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <h1 class="page-title">Choose a tape</h1>
+
+    <div class="tape-stack">
+      <!-- 001: 네가 말한 '원래 인덱스(타이틀)' = selection.html 로 이동 -->
+      <div class="tape-item" data-link="./selection.html">
+        <img src="./assets/001.png" alt="OLDBOY main cassette">
+      </div>
+      <!-- 002: music -->
+      <div class="tape-item" data-link="./music.html">
+        <img src="./assets/002.png" alt="Music cassette">
+      </div>
+      <!-- 004: still -->
+      <div class="tape-item" data-link="./still.html">
+        <!-- ✅ 슬래시 2개였던 거 하나로 -->
+        <img src="./assets/004.png" alt="Still cassette">
+      </div>
+    </div>
+  </main>
+
+  <!-- 공통 이동 스크립트 -->
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('[data-link]').forEach(el => {
+        el.addEventListener('click', () => {
+          const to = el.dataset.link;
+          if (!to) return;
+          document.body.animate(
+            [
+              { filter: 'brightness(1)', transform: 'scale(1)' },
+              { filter: 'brightness(0)', transform: 'scale(.985)' }
+            ],
+            { duration: 220, easing: 'ease-out' }
+          );
+          setTimeout(() => location.href = to, 200);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

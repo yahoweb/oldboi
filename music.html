@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OLDBOY — Music</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .track-list {
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+      width: min(520px, 100%);
+    }
+    .track {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      background: rgba(255,255,255,.02);
+      border: 1px solid rgba(255,255,255,.03);
+      border-radius: 999px;
+      padding: .5rem .9rem .45rem;
+    }
+    .track-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .track-title {
+      font-family: 'Pitch', sans-serif;
+      font-size: .8rem;
+    }
+    .track-sub {
+      font-size: .6rem;
+      opacity: .5;
+    }
+    .track button {
+      all: unset;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.4);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: .7rem;
+      font-family: 'Pitch', sans-serif;
+      transition: background .15s;
+    }
+    .track button:hover {
+      background: rgba(255,255,255,.12);
+    }
+    .track.active {
+      background: rgba(255,255,255,.05);
+      border-color: rgba(255,255,255,.25);
+    }
+  </style>
+</head>
+<body>
+  <!-- 공통 앱바 -->
+  <header class="appbar">
+    <div class="appbar-left">
+      <div class="brand">Cassette System</div>
+      <div class="subline">Oldboy archive</div>
+    </div>
+    <div class="appbar-right">
+      <button class="nav-btn" data-link="./index.html">Title</button>
+      <button class="nav-btn" data-link="./selection.html">Select</button>
+      <button class="nav-btn" data-link="./music.html">Music</button>
+      <button class="nav-btn" data-link="./still.html">Stills</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <h1 class="page-title">Music</h1>
+
+    <div class="music-cassette">
+      <img src="./assets/005.png" alt="Music Cassette" class="cassette-img" id="cassetteImg">
+
+      <div class="track-list" id="trackList">
+        <div class="track" data-src="./assets/OST1.mp4">
+          <div class="track-meta">
+            <span class="track-title">Oldboy Tape A</span>
+            <span class="track-sub">Cries And Whispers / tape ver.</span>
+          </div>
+          <button class="play-btn" aria-label="Play track 1">▶</button>
+        </div>
+
+        <div class="track" data-src="./assets/OST2.mp4">
+          <div class="track-meta">
+            <span class="track-title">Oldboy Tape B</span>
+            <span class="track-sub">The Last Waltz / tape ver.</span>
+          </div>
+          <button class="play-btn" aria-label="Play track 2">▶</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 오디오 하나로만 재생 -->
+  <audio id="audio"></audio>
+
+  <script>
+    const audio = document.getElementById('audio');
+    const tracks = document.querySelectorAll('.track');
+    const cassetteImg = document.getElementById('cassetteImg');
+
+    tracks.forEach(track => {
+      const btn = track.querySelector('.play-btn');
+      btn.addEventListener('click', async () => {
+        const src = track.dataset.src;
+
+        // 현재 곡이 이미 재생 중이면 -> 정지
+        if (!audio.paused && audio.src.includes(src)) {
+          audio.pause();
+          cassetteImg.classList.remove('playing');
+          track.classList.remove('active');
+          btn.textContent = '▶';
+          return;
+        }
+
+        // 다른 트랙들 초기화
+        tracks.forEach(t => {
+          t.classList.remove('active');
+          t.querySelector('.play-btn').textContent = '▶';
+        });
+
+        // 선택한 트랙 재생
+        audio.src = src;
+        try {
+          await audio.play();
+          cassetteImg.classList.add('playing');
+          track.classList.add('active');
+          btn.textContent = '❚❚';
+        } catch (e) {
+          console.warn('Audio play failed', e);
+        }
+      });
+    });
+
+    // 재생 끝나면 초기화
+    audio.addEventListener('ended', () => {
+      cassetteImg.classList.remove('playing');
+      tracks.forEach(t => {
+        t.classList.remove('active');
+        t.querySelector('.play-btn').textContent = '▶';
+      });
+    });
+
+    // 공통 페이지 전환
+    document.querySelectorAll('[data-link]').forEach(el => {
+      el.addEventListener('click', () => {
+        const to = el.dataset.link;
+        if (!to) return;
+        document.body.animate(
+          [
+            { filter: 'brightness(1)', transform: 'scale(1)' },
+            { filter: 'brightness(0)', transform: 'scale(.985)' }
+          ],
+          { duration: 200, easing: 'ease-out' }
+        );
+        setTimeout(() => location.href = to, 180);
+      });
+    });
+  </script>
+</body>
+</html>
